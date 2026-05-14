@@ -1,0 +1,722 @@
+// QMS Custom Bootstrap Theme
+// Color Variables
+$qms-navy: #1e3a8a; // Dark Blue (internally kept as 'navy' for class bindings)
+$qms-navy-light: #1d4ed8; // Slightly Lighter Dark Blue
+$qms-red: #dc3545; // Vibrant Red
+$qms-red-light: #ef4444; // Lighter Red
+$qms-white: #FFFFFF;
+$qms-gray: #F8F9FA;
+$qms-gray-dark: #E9ECEF;
+$qms-text: #212529;
+$qms-text-muted: #6C757D;
+
+// Bootstrap Variable Overrides
+$primary: $qms-navy;
+$danger: $qms-red;
+$body-bg: $qms-gray;
+$body-color: $qms-text;
+$font-family-sans-serif: 'Inter', system-ui, -apple-system, sans-serif;
+$border-radius: 0.5rem;
+$border-radius-lg: 0.75rem;
+$border-radius-sm: 0.375rem;
+$card-border-radius: 0.75rem;
+$btn-border-radius: 0.5rem;
+$btn-border-radius-lg: 0.625rem;
+$btn-border-radius-sm: 0.375rem;
+$box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+$box-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.05);
+$box-shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+$transition-base: all 0.2s ease-in-out;
+$navbar-dark-color: rgba($qms-white, 0.85);
+$navbar-dark-hover-color: $qms-white;
+$navbar-dark-active-color: $qms-white;
+$input-focus-border-color: $qms-navy-light;
+$input-focus-box-shadow: 0 0 0 0.2rem rgba($qms-navy, 0.15);
+
+// Import Bootstrap
+@import "bootstrap/scss/bootstrap";
+
+// CSS Custom Properties
+:root {
+    --qms-navy: #{$qms-navy};
+    --qms-navy-light: #{$qms-navy-light};
+    --qms-red: #{$qms-red};
+    --qms-red-light: #{$qms-red-light};
+    --qms-white: #{$qms-white};
+    --qms-gray: #{$qms-gray};
+    --qms-gray-dark: #{$qms-gray-dark};
+    --qms-text: #{$qms-text};
+    --qms-text-muted: #{$qms-text-muted};
+    --qms-sidebar-width: 260px;
+    --qms-transition: all 0.2s ease-in-out;
+}
+
+// ===========================
+// Typography
+// ===========================
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+.font-outfit {
+    font-family: 'Outfit', sans-serif !important;
+}
+
+// ===========================
+// Sidebar Styles
+// ===========================
+.qms-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--qms-sidebar-width);
+    background: linear-gradient(180deg, $qms-navy 0%, darken($qms-navy, 5%) 100%);
+    color: $qms-white;
+    z-index: 1040;
+    transition: var(--qms-transition);
+    overflow-y: auto;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+
+    &-brand {
+        padding: 1.5rem;
+        text-align: center;
+        border-bottom: 1px solid rgba($qms-white, 0.1);
+
+        h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        small {
+            opacity: 0.6;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+    }
+
+    &-nav {
+        padding: 1rem 0;
+
+        .nav-section {
+            padding: 0.5rem 1.5rem;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba($qms-white, 0.4);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.7rem 1.5rem;
+            color: rgba($qms-white, 0.7);
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: var(--qms-transition);
+            border-left: 3px solid transparent;
+
+            i {
+                width: 20px;
+                text-align: center;
+                font-size: 1rem;
+            }
+
+            &:hover {
+                color: $qms-white;
+                background: rgba($qms-white, 0.08);
+                border-left-color: rgba($qms-white, 0.3);
+            }
+
+            &.active {
+                color: $qms-white;
+                background: rgba($qms-white, 0.12);
+                border-left-color: $qms-red;
+                font-weight: 600;
+            }
+        }
+    }
+}
+
+// ===========================
+// Main Content Area
+// ===========================
+.qms-main {
+    margin-left: var(--qms-sidebar-width);
+    min-height: 100vh;
+    transition: var(--qms-transition);
+}
+
+.qms-topbar {
+    background: $qms-white;
+    border-bottom: 1px solid $qms-gray-dark;
+    padding: 0.75rem 1.5rem;
+    box-shadow: $box-shadow-sm;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.qms-content {
+    padding: 1.5rem;
+}
+
+// ===========================
+// Stat Cards
+// ===========================
+.stat-card {
+    background: $qms-white;
+    border-radius: $card-border-radius;
+    box-shadow: $box-shadow;
+    padding: 1.5rem;
+    transition: var(--qms-transition);
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        border-radius: $card-border-radius $card-border-radius 0 0;
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: $box-shadow-lg;
+    }
+
+    &.stat-navy::before { background: $qms-navy; }
+    &.stat-red::before { background: $qms-red; }
+    &.stat-success::before { background: #28a745; }
+    &.stat-warning::before { background: #ffc107; }
+    &.stat-info::before { background: #17a2b8; }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+
+        &.bg-navy { background: rgba($qms-navy, 0.1); color: $qms-navy; }
+        &.bg-red { background: rgba($qms-red, 0.1); color: $qms-red; }
+        &.bg-success-soft { background: rgba(#28a745, 0.1); color: #28a745; }
+        &.bg-warning-soft { background: rgba(#ffc107, 0.15); color: #d39e00; }
+        &.bg-info-soft { background: rgba(#17a2b8, 0.1); color: #17a2b8; }
+    }
+
+    .stat-value {
+        font-family: 'Outfit', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1;
+        color: $qms-text;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: $qms-text-muted;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+}
+
+// ===========================
+// Queue Display Styles
+// ===========================
+.queue-number {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.queue-number-lg {
+    font-size: 5rem;
+    line-height: 1;
+}
+
+.queue-number-xl {
+    font-size: 8rem;
+    line-height: 1;
+}
+
+.now-serving-card {
+    background: linear-gradient(135deg, $qms-navy 0%, $qms-navy-light 100%);
+    color: $qms-white;
+    border-radius: $card-border-radius;
+    padding: 2rem;
+    box-shadow: $box-shadow-lg;
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 200%;
+        background: radial-gradient(circle, rgba($qms-white, 0.05) 0%, transparent 70%);
+    }
+
+    &.active {
+        animation: pulse-card 2s ease-in-out infinite;
+    }
+}
+
+@keyframes pulse-card {
+    0%, 100% { box-shadow: $box-shadow-lg; }
+    50% { box-shadow: 0 8px 40px rgba($qms-red, 0.3); }
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+}
+
+.animate-fade-in {
+    animation: fade-in 0.3s ease-out;
+}
+
+// ===========================
+// Buttons
+// ===========================
+.btn-navy {
+    background: $qms-navy;
+    color: $qms-white;
+    border: none;
+    font-weight: 600;
+
+    &:hover, &:focus {
+        background: $qms-navy-light;
+        color: $qms-white;
+        box-shadow: 0 4px 12px rgba($qms-navy, 0.3);
+    }
+}
+
+.btn-red {
+    background: $qms-red;
+    color: $qms-white;
+    border: none;
+    font-weight: 600;
+
+    &:hover, &:focus {
+        background: $qms-red-light;
+        color: $qms-white;
+        box-shadow: 0 4px 12px rgba($qms-red, 0.3);
+    }
+}
+
+.btn-outline-navy {
+    color: $qms-navy;
+    border: 2px solid $qms-navy;
+    background: transparent;
+    font-weight: 600;
+
+    &:hover, &:focus {
+        background: $qms-navy;
+        color: $qms-white;
+    }
+}
+
+// ===========================
+// Tables
+// ===========================
+.qms-table {
+    background: $qms-white;
+    border-radius: $card-border-radius;
+    box-shadow: $box-shadow;
+    overflow: hidden;
+
+    .table {
+        margin-bottom: 0;
+
+        thead th {
+            background: $qms-gray;
+            border: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            color: $qms-text-muted;
+            padding: 0.875rem 1rem;
+        }
+
+        tbody td {
+            padding: 0.875rem 1rem;
+            vertical-align: middle;
+            border-color: $qms-gray;
+        }
+
+        tbody tr {
+            transition: var(--qms-transition);
+
+            &:hover {
+                background: rgba($qms-navy, 0.02);
+            }
+        }
+    }
+}
+
+// ===========================
+// Status Badges
+// ===========================
+.badge-waiting {
+    background: rgba(#ffc107, 0.15);
+    color: #856404;
+    font-weight: 600;
+}
+
+.badge-serving {
+    background: rgba($qms-red, 0.12);
+    color: $qms-red;
+    font-weight: 600;
+}
+
+.badge-completed {
+    background: rgba(#28a745, 0.12);
+    color: #28a745;
+    font-weight: 600;
+}
+
+.badge-skipped {
+    background: rgba(#6c757d, 0.12);
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.badge-cancelled {
+    background: rgba(#dc3545, 0.12);
+    color: #dc3545;
+    font-weight: 600;
+}
+
+// ===========================
+// Public Display Screen
+// ===========================
+.display-screen {
+    min-height: 100vh;
+    background: linear-gradient(135deg, $qms-navy 0%, darken($qms-navy, 8%) 100%);
+    color: $qms-white;
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+}
+
+.display-header {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .display-title {
+        font-weight: 800;
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+
+    .display-clock {
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+}
+
+.display-window-card {
+    background: rgba($qms-white, 0.08);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba($qms-white, 0.1);
+    transition: all 0.5s ease;
+
+    &.active-serving {
+        background: rgba($qms-red, 0.2);
+        border-color: $qms-red;
+        box-shadow: 0 0 30px rgba($qms-red, 0.3);
+        animation: pulse-card 2s ease-in-out infinite;
+    }
+
+    .window-name {
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.8;
+    }
+
+    .window-queue-number {
+        font-size: 5rem;
+        font-weight: 900;
+        line-height: 1.1;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .window-status {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 0.5rem;
+    }
+}
+
+.display-upcoming {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 1rem;
+    padding: 1.5rem;
+
+    .upcoming-title {
+        font-size: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+        opacity: 0.7;
+    }
+
+    .upcoming-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid rgba($qms-white, 0.08);
+        font-weight: 500;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        .upcoming-number {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .upcoming-type {
+            opacity: 0.6;
+            font-size: 0.85rem;
+        }
+    }
+}
+
+// ===========================
+// Kiosk Styles
+// ===========================
+.kiosk-screen {
+    min-height: 100vh;
+    background: $qms-gray;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.kiosk-header {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    h1 {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 800;
+        color: $qms-navy;
+        font-size: 2.5rem;
+    }
+
+    p {
+        color: $qms-text-muted;
+        font-size: 1.25rem;
+    }
+}
+
+.kiosk-btn {
+    width: 100%;
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 2px solid transparent;
+    background: $qms-white;
+    box-shadow: $box-shadow;
+    transition: all 0.3s ease;
+    text-align: center;
+    cursor: pointer;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: $box-shadow-lg;
+        border-color: $qms-navy;
+    }
+
+    &:active {
+        transform: translateY(-1px);
+    }
+
+    .kiosk-btn-prefix {
+        font-family: 'Outfit', sans-serif;
+        font-size: 3rem;
+        font-weight: 800;
+        color: $qms-navy;
+        line-height: 1;
+    }
+
+    .kiosk-btn-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: $qms-text;
+        margin-top: 0.5rem;
+    }
+}
+
+.kiosk-ticket {
+    background: $qms-white;
+    border-radius: 1rem;
+    box-shadow: $box-shadow-lg;
+    padding: 3rem;
+    text-align: center;
+    max-width: 400px;
+    margin: 0 auto;
+
+    .ticket-number {
+        font-family: 'Outfit', sans-serif;
+        font-size: 6rem;
+        font-weight: 900;
+        color: $qms-navy;
+        line-height: 1;
+    }
+
+    .ticket-type {
+        font-size: 1.25rem;
+        color: $qms-text-muted;
+        font-weight: 500;
+        margin-top: 0.5rem;
+    }
+
+    .ticket-time {
+        font-size: 0.9rem;
+        color: $qms-text-muted;
+        margin-top: 1rem;
+    }
+}
+
+// ===========================
+// Operator Dashboard
+// ===========================
+.operator-current {
+    background: linear-gradient(135deg, $qms-navy 0%, $qms-navy-light 100%);
+    color: $qms-white;
+    border-radius: $card-border-radius;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: $box-shadow-lg;
+    position: relative;
+    overflow: hidden;
+
+    .current-label {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        opacity: 0.7;
+        font-weight: 600;
+    }
+
+    .current-number {
+        font-family: 'Outfit', sans-serif;
+        font-size: 5rem;
+        font-weight: 900;
+        line-height: 1.1;
+    }
+
+    .current-transaction {
+        font-size: 1rem;
+        opacity: 0.8;
+        margin-top: 0.25rem;
+    }
+
+    &.has-queue {
+        background: linear-gradient(135deg, $qms-red 0%, $qms-red-light 100%);
+    }
+}
+
+.operator-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+
+    .action-btn {
+        padding: 1rem;
+        border-radius: 0.75rem;
+        border: none;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+
+        i { font-size: 1.25rem; }
+
+        &:hover {
+            transform: translateY(-2px);
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+    }
+}
+
+// ===========================
+// Responsive
+// ===========================
+@media (max-width: 992px) {
+    .qms-sidebar {
+        transform: translateX(-100%);
+
+        &.show {
+            transform: translateX(0);
+        }
+    }
+
+    .qms-main {
+        margin-left: 0;
+    }
+}
+
+@media print {
+    .no-print { display: none !important; }
+    .kiosk-ticket {
+        box-shadow: none;
+        border: 2px solid #000;
+    }
+}
